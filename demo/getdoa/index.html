@@ -11,7 +11,7 @@
     <script type="module" src="https://demo.home-assistant.io/embed.js"></script>
     <script
       type="module"
-      src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-getdoa@main/custom_components/getdoa/frontend/getdoa-card.js"
+      src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-getdoa@v0.2.5/custom_components/getdoa/frontend/getdoa-card.js"
     ></script>
     <style>
       :root { color-scheme: light dark; }
@@ -74,20 +74,20 @@
         [
           {
             "entity_id": "sensor.getdoa",
-            "state": "Doa Before Eating",
+            "state": "Doa When Leaving Home",
             "attributes": {
               "friendly_name": "GetDoa",
               "language": "ms",
-              "slug": "before-eating",
-              "name_en": "Doa Before Eating",
-              "name_my": "Doa Sebelum Makan",
-              "content": "بِسْمِ اللَّهِ",
-              "meaning_en": "In the name of Allah.",
-              "meaning_my": "Dengan nama Allah.",
-              "reference_en": "Sunan Abi Dawud 3767",
-              "reference_my": "Sunan Abi Dawud 3767",
-              "category_names": ["Daily", "Food & Drink"],
-              "url": "https://getdoa.com/doa/before-eating"
+              "slug": "leaving-home",
+              "name_en": "Doa When Leaving Home",
+              "name_my": "Doa Keluar Rumah",
+              "content": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+              "meaning_en": "In the name of Allah, I place my trust in Allah; there is no might nor power except with Allah.",
+              "meaning_my": "Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan melainkan dengan pertolongan Allah.",
+              "reference_en": "Sunan Abi Dawud 5095",
+              "reference_my": "Sunan Abi Dawud 5095",
+              "category_names": ["Daily", "Travel"],
+              "url": "https://getdoa.com/doa/leaving-home"
             }
           }
         ]
@@ -120,18 +120,6 @@
     <script type="module">
       const DUAS = [
         {
-          slug: "before-eating",
-          name_en: "Doa Before Eating",
-          name_my: "Doa Sebelum Makan",
-          content: "بِسْمِ اللَّهِ",
-          meaning_en: "In the name of Allah.",
-          meaning_my: "Dengan nama Allah.",
-          reference_en: "Sunan Abi Dawud 3767",
-          reference_my: "Sunan Abi Dawud 3767",
-          category_names: ["Daily", "Food & Drink"],
-          url: "https://getdoa.com/doa/before-eating",
-        },
-        {
           slug: "leaving-home",
           name_en: "Doa When Leaving Home",
           name_my: "Doa Keluar Rumah",
@@ -142,6 +130,18 @@
           reference_my: "Sunan Abi Dawud 5095",
           category_names: ["Daily", "Travel"],
           url: "https://getdoa.com/doa/leaving-home",
+        },
+        {
+          slug: "goodness-both-worlds",
+          name_en: "Doa for Goodness in Both Worlds",
+          name_my: "Doa Kebaikan Dunia dan Akhirat",
+          content: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          meaning_en: "Our Lord, give us in this world that which is good and in the Hereafter that which is good and protect us from the punishment of the Fire.",
+          meaning_my: "Wahai Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta peliharalah kami daripada azab neraka.",
+          reference_en: "Al-Baqarah 2:201",
+          reference_my: "Al-Baqarah 2:201",
+          category_names: ["Quranic", "Daily"],
+          url: "https://getdoa.com/doa/goodness-both-worlds",
         },
         {
           slug: "beneficial-knowledge",
