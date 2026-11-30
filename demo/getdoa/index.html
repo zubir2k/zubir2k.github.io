@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GetDoa — Home Assistant Card Demo</title>
+    <link rel="icon" type="image/png" href="https://zubir.tech/assets/img/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="https://zubir.tech/assets/img/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="https://zubir.tech/assets/img/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://zubir.tech/assets/img/favicons/apple-touch-icon.png" />
+    <script type="module" src="https://demo.home-assistant.io/embed.js"></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-getdoa@main/custom_components/getdoa/frontend/getdoa-card.js"
+    ></script>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 560px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      header { margin-bottom: 1.5rem; }
+      .nav { font-size: 0.85rem; margin-bottom: 0.75rem; }
+      .brand img { height: 40px; width: auto; display: block; margin-bottom: 0.35rem; }
+      header p { margin: 0; opacity: 0.78; font-size: 0.95rem; }
+      header a { color: #00a9a5; text-decoration: none; }
+      header a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav"><a href="../">← All Card Demos</a></div>
+      <div class="brand">
+        <picture>
+          <source
+            media="(prefers-color-scheme: dark)"
+            srcset="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-getdoa@main/custom_components/getdoa/brand/dark_logo.png"
+          />
+          <img
+            src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-getdoa@main/custom_components/getdoa/brand/logo.png"
+            alt="GetDoa"
+          />
+        </picture>
+      </div>
+      <p>
+        Live interactive preview of
+        <a href="https://github.com/zubir2k/homeassistant-getdoa" target="_blank" rel="noopener">
+          zubir2k/homeassistant-getdoa
+        </a>
+        (<code>main</code>) running with mocked Home Assistant entities. Click the refresh icon
+        to cycle sample duas!
+      </p>
+      <p style="margin-top: 0.85rem; margin-bottom: 0.35rem; font-size: 0.85rem;">Add to your Home Assistant via Marketplace/HACS:</p>
+      <p style="margin-top: 0;">
+        <a
+          href="https://my.home-assistant.io/redirect/hacs_repository/?owner=zubir2k&repository=homeassistant-getdoa&category=integration"
+          target="_blank"
+          rel="noopener"
+        >
+          <img
+            src="https://my.home-assistant.io/badges/hacs_repository.svg"
+            alt="Open your Home Assistant instance and open a repository inside the Home Assistant Community Store."
+          />
+        </a>
+      </p>
+    </header>
+
+    <ha-embed-provider id="getdoa-provider">
+      <script type="application/json">
+        [
+          {
+            "entity_id": "sensor.getdoa",
+            "state": "Doa Before Eating",
+            "attributes": {
+              "friendly_name": "GetDoa",
+              "language": "ms",
+              "slug": "before-eating",
+              "name_en": "Doa Before Eating",
+              "name_my": "Doa Sebelum Makan",
+              "content": "بِسْمِ اللَّهِ",
+              "meaning_en": "In the name of Allah.",
+              "meaning_my": "Dengan nama Allah.",
+              "reference_en": "Sunan Abi Dawud 3767",
+              "reference_my": "Sunan Abi Dawud 3767",
+              "category_names": ["Daily", "Food & Drink"],
+              "url": "https://getdoa.com/doa/before-eating"
+            }
+          }
+        ]
+      </script>
+
+      <ha-embed-card>
+        <script type="text/yaml">
+          type: custom:getdoa-card
+          entity: sensor.getdoa
+          default_language: auto
+          show_attribution: true
+        </script>
+      </ha-embed-card>
+    </ha-embed-provider>
+
+    <script type="module">
+      const DUAS = [
+        {
+          slug: "before-eating",
+          name_en: "Doa Before Eating",
+          name_my: "Doa Sebelum Makan",
+          content: "بِسْمِ اللَّهِ",
+          meaning_en: "In the name of Allah.",
+          meaning_my: "Dengan nama Allah.",
+          reference_en: "Sunan Abi Dawud 3767",
+          reference_my: "Sunan Abi Dawud 3767",
+          category_names: ["Daily", "Food & Drink"],
+          url: "https://getdoa.com/doa/before-eating",
+        },
+        {
+          slug: "leaving-home",
+          name_en: "Doa When Leaving Home",
+          name_my: "Doa Keluar Rumah",
+          content: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+          meaning_en: "In the name of Allah, I place my trust in Allah; there is no might nor power except with Allah.",
+          meaning_my: "Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan melainkan dengan pertolongan Allah.",
+          reference_en: "Sunan Abi Dawud 5095",
+          reference_my: "Sunan Abi Dawud 5095",
+          category_names: ["Daily", "Travel"],
+          url: "https://getdoa.com/doa/leaving-home",
+        },
+        {
+          slug: "beneficial-knowledge",
+          name_en: "Doa for Beneficial Knowledge",
+          name_my: "Doa Memohon Ilmu yang Bermanfaat",
+          content: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+          meaning_en: "O Allah, I ask You for beneficial knowledge, goodly provision, and acceptable deeds.",
+          meaning_my: "Ya Allah, sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amalan yang diterima.",
+          reference_en: "Sunan Ibn Majah 925",
+          reference_my: "Sunan Ibn Majah 925",
+          category_names: ["Morning", "Knowledge"],
+          url: "https://getdoa.com/doa/beneficial-knowledge",
+        },
+      ];
+      let idx = 0;
+      await customElements.whenDefined("ha-embed-provider");
+      const provider = document.getElementById("getdoa-provider");
+      await provider.updateComplete;
+      const origCallService = provider.hass.callService.bind(provider.hass);
+      provider.hass.callService = async (domain, service, data, target) => {
+        if (domain === "getdoa" && service === "refresh") {
+          idx = (idx + 1) % DUAS.length;
+          const d = DUAS[idx];
+          provider.hass.mockEntities["sensor.getdoa"].update({
+            state: d.name_en,
+            attributes: d,
+          });
+          return;
+        }
+        return origCallService(domain, service, data, target);
+      };
+    </script>
+  </body>
+</html>

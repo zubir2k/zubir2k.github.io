@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CariMakanHalal — Home Assistant Card Demo</title>
+    <link rel="icon" type="image/png" href="https://zubir.tech/assets/img/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="https://zubir.tech/assets/img/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="https://zubir.tech/assets/img/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://zubir.tech/assets/img/favicons/apple-touch-icon.png" />
+    <script type="module" src="https://demo.home-assistant.io/embed.js"></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-carimakanhalal@fb9d437/custom_components/carimakanhalal/frontend/carimakanhalal-card.js"
+    ></script>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 560px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      header { margin-bottom: 1.5rem; }
+      .nav { font-size: 0.85rem; margin-bottom: 0.75rem; }
+      .brand img { height: 40px; width: auto; display: block; margin-bottom: 0.35rem; }
+      header p { margin: 0; opacity: 0.78; font-size: 0.95rem; }
+      header a { color: #00a9a5; text-decoration: none; }
+      header a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav"><a href="../">← All Card Demos</a></div>
+      <div class="brand">
+        <picture>
+          <source
+            media="(prefers-color-scheme: dark)"
+            srcset="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-carimakanhalal@main/custom_components/carimakanhalal/brand/dark_logo.png"
+          />
+          <img
+            src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-carimakanhalal@main/custom_components/carimakanhalal/brand/logo.png"
+            alt="CariMakanHalal"
+          />
+        </picture>
+      </div>
+      <p>
+        Live interactive preview of
+        <a href="https://github.com/zubir2k/homeassistant-carimakanhalal" target="_blank" rel="noopener">
+          zubir2k/homeassistant-carimakanhalal
+        </a>
+        (<code>main</code>) running with mocked Home Assistant entities. Try searching
+        <code>kopi</code> or <code>nasi</code>, or clicking a map pin!
+      </p>
+      <p style="margin-top: 0.85rem; margin-bottom: 0.35rem; font-size: 0.85rem;">Add to your Home Assistant via Marketplace/HACS:</p>
+      <p style="margin-top: 0;">
+        <a
+          href="https://my.home-assistant.io/redirect/hacs_repository/?owner=zubir2k&repository=homeassistant-carimakanhalal&category=integration"
+          target="_blank"
+          rel="noopener"
+        >
+          <img
+            src="https://my.home-assistant.io/badges/hacs_repository.svg"
+            alt="Open your Home Assistant instance and open a repository inside the Home Assistant Community Store."
+          />
+        </a>
+      </p>
+    </header>
+
+    <ha-embed-provider id="cmh-provider">
+      <script type="application/json">
+        [
+          {
+            "entity_id": "zone.home",
+            "state": "0",
+            "attributes": {
+              "friendly_name": "Home",
+              "latitude": 3.0056,
+              "longitude": 101.7975
+            }
+          },
+          {
+            "entity_id": "sensor.carimakanhalal_total_premises",
+            "state": "8420",
+            "attributes": {
+              "friendly_name": "CariMakanHalal Total Premises"
+            }
+          },
+          {
+            "entity_id": "sensor.carimakanhalal_home_nearby",
+            "state": "4",
+            "attributes": {
+              "friendly_name": "CariMakanHalal Home Nearby",
+              "source": "zone.home",
+              "radius_km": 5,
+              "nearby_points": [
+                {
+                  "lat": 3.0042,
+                  "lng": 101.8012,
+                  "tags": ["kopi"],
+                  "count": 2,
+                  "distance_km": 0.44
+                },
+                {
+                  "lat": 2.9965,
+                  "lng": 101.7892,
+                  "tags": ["nasi"],
+                  "count": 3,
+                  "distance_km": 1.36
+                },
+                {
+                  "lat": 2.9918,
+                  "lng": 101.7871,
+                  "tags": ["mee"],
+                  "count": 1,
+                  "distance_km": 1.92
+                },
+                {
+                  "lat": 3.0114,
+                  "lng": 101.7921,
+                  "tags": ["burger"],
+                  "count": 2,
+                  "distance_km": 0.88
+                }
+              ]
+            }
+          }
+        ]
+      </script>
+
+      <ha-embed-card>
+        <script type="text/yaml">
+          type: custom:carimakanhalal-card
+          title: CariMakanHalal
+          entity: zone.home
+          max_results: 8
+          show_header: true
+          show_map: true
+          map_height: 240
+        </script>
+      </ha-embed-card>
+    </ha-embed-provider>
+
+    <script type="module">
+      const SAMPLE_OUTLETS = [
+        { comp_code: "CMH-101", name: "Kopi Dua Darjat Saujana Impian", lat: 3.0042, lng: 101.8012, distance_km: 0.44, expiry: "2027-08-31", menu_tags: ["kopi", "roti-pastri"], state: "Selangor" },
+        { comp_code: "CMH-102", name: "ZUS Coffee Prima Saujana", lat: 3.0042, lng: 101.8012, distance_km: 0.44, expiry: "2027-11-15", menu_tags: ["kopi"], state: "Selangor" },
+        { comp_code: "CMH-103", name: "Nasi Kandar Kajang Utama", lat: 2.9965, lng: 101.7892, distance_km: 1.36, expiry: "2027-06-30", menu_tags: ["nasi", "ayam"], state: "Selangor" },
+        { comp_code: "CMH-104", name: "Restoran Sate Kajang Hj Samuri", lat: 2.9965, lng: 101.7892, distance_km: 1.36, expiry: "2028-01-31", menu_tags: ["nasi", "steak-panggang"], state: "Selangor" },
+        { comp_code: "CMH-105", name: "Mee Tarik Warisan Kajang", lat: 2.9918, lng: 101.7871, distance_km: 1.92, expiry: "2027-09-20", menu_tags: ["mee"], state: "Selangor" },
+        { comp_code: "CMH-106", name: "Burger Bakar Impian", lat: 3.0114, lng: 101.7921, distance_km: 0.88, expiry: "2027-12-01", menu_tags: ["burger"], state: "Selangor" },
+      ];
+      await customElements.whenDefined("ha-embed-provider");
+      const provider = document.getElementById("cmh-provider");
+      await provider.updateComplete;
+      const origCallWS = provider.hass.callWS?.bind(provider.hass);
+      provider.hass.callWS = async (msg) => {
+        if (msg?.type === "carimakanhalal/search") {
+          const q = String(msg.query || "").toLowerCase();
+          const results = SAMPLE_OUTLETS.filter(
+            (o) => o.name.toLowerCase().includes(q) || o.menu_tags.some((t) => t.includes(q))
+          );
+          return { results, total_matches: results.length };
+        }
+        if (msg?.type === "carimakanhalal/location") {
+          const listings = SAMPLE_OUTLETS.filter(
+            (o) => Math.abs(o.lat - Number(msg.lat)) < 0.001 && Math.abs(o.lng - Number(msg.lng)) < 0.001
+          );
+          return { listings };
+        }
+        return origCallWS ? origCallWS(msg) : {};
+      };
+    </script>
+  </body>
+</html>
