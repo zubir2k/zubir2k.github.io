@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ARUS Flood Outlook — Home Assistant Card Demo</title>
+    <link rel="icon" type="image/png" href="https://zubir.tech/assets/img/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="https://zubir.tech/assets/img/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="https://zubir.tech/assets/img/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://zubir.tech/assets/img/favicons/apple-touch-icon.png" />
+    <script type="module" src="https://demo.home-assistant.io/embed.js"></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-arus@v0.1.4/custom_components/arus/frontend/arus-card.js"
+    ></script>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 560px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      header { margin-bottom: 1.5rem; }
+      .nav { font-size: 0.85rem; margin-bottom: 0.75rem; }
+      .brand img { height: 40px; width: auto; display: block; margin-bottom: 0.35rem; }
+      header p { margin: 0; opacity: 0.78; font-size: 0.95rem; }
+      header a { color: #00a9a5; text-decoration: none; }
+      header a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav"><a href="../">← All Card Demos</a></div>
+      <div class="brand">
+        <picture>
+          <source
+            media="(prefers-color-scheme: dark)"
+            srcset="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-arus@v0.1.4/custom_components/arus/brand/dark_logo.png"
+          />
+          <img
+            src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-arus@v0.1.4/custom_components/arus/brand/logo.png"
+            alt="ARUS Flood Outlook"
+          />
+        </picture>
+      </div>
+      <p>
+        Live interactive preview of
+        <a href="https://github.com/zubir2k/homeassistant-arus" target="_blank" rel="noopener">
+          zubir2k/homeassistant-arus
+        </a>
+        (<code>v0.1.4</code>) running with mocked Home Assistant entities. Try toggling
+        <strong>Depth</strong>, <strong>PPS</strong>, <strong>Peak</strong>, or switching locations!
+      </p>
+      <p style="margin-top: 0.85rem; margin-bottom: 0.35rem; font-size: 0.85rem;">Add to your Home Assistant via Marketplace/HACS:</p>
+      <p style="margin-top: 0;">
+        <a
+          href="https://my.home-assistant.io/redirect/hacs_repository/?owner=zubir2k&repository=homeassistant-arus&category=integration"
+          target="_blank"
+          rel="noopener"
+        >
+          <img
+            src="https://my.home-assistant.io/badges/hacs_repository.svg"
+            alt="Open your Home Assistant instance and open a repository inside the Home Assistant Community Store."
+          />
+        </a>
+      </p>
+    </header>
+
+    <ha-embed-provider id="arus-provider">
+      <script type="application/json">
+        [
+          {
+            "entity_id": "zone.home",
+            "state": "0",
+            "attributes": {
+              "friendly_name": "Home",
+              "latitude": 3.0056,
+              "longitude": 101.7975
+            }
+          },
+          {
+            "entity_id": "person.klang",
+            "state": "not_home",
+            "attributes": {
+              "friendly_name": "Klang",
+              "latitude": 3.0449,
+              "longitude": 101.4456
+            }
+          }
+        ]
+      </script>
+
+      <ha-embed-card>
+        <script type="text/yaml">
+          type: custom:arus-card
+          title: ARUS Flood Outlook
+          entity: person.klang
+          max_pps: 3
+          show_map: true
+          show_depth_layer: true
+          show_warnings: true
+        </script>
+      </ha-embed-card>
+    </ha-embed-provider>
+
+    <script type="module">
+      function makeGrid(centerLat, centerLon, peakCm) {
+        const cols = 32, rows = 32;
+        const minLat = centerLat - 0.045, maxLat = centerLat + 0.045;
+        const minLon = centerLon - 0.055, maxLon = centerLon + 0.055;
+        const depth_cm = new Array(cols * rows).fill(0);
+        const pRow = 12, pCol = 19;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const d2 = (r - pRow) * (r - pRow) + (c - pCol) * (c - pCol);
+            const v = Math.round(peakCm * Math.exp(-d2 / 14));
+            if (v >= 15) depth_cm[r * cols + c] = v;
+          }
+        }
+        return { cols, rows, bounds: [minLon, minLat, maxLon, maxLat], threshold_m: 0.15, depth_cm };
+      }
+
+      const SCENARIOS = {
+        home: {
+          ready: true,
+          lat: 3.0056,
+          lon: 101.7975,
+          basin_id: "sungai-langat",
+          risk_level: "moderate",
+          local_depth_m: 0.18,
+          basin_peak_m: 1.45,
+          antecedent_rain_mm: 64,
+          active_flood_pps_count: 14,
+          total_flood_victims: 482,
+          cycle_iso: new Date().toISOString(),
+          warnings: [
+            {
+              title_en: "Thunderstorm & Heavy Rain Warning — Hulu Langat",
+              title_bm: "Amaran Ribut Petir & Hujan Lebat — Hulu Langat",
+            },
+          ],
+          grid: makeGrid(3.0056, 101.7975, 145),
+          shelters: [
+            { id: "pps-1", name: "SK Saujana Impian", disaster_type: "Banjir", distance_km: 0.9, district: "Hulu Langat", state: "Selangor", victims: 84, capacity_pct: 42, lat: 3.0102, lon: 101.7931 },
+            { id: "pps-2", name: "Dewan Orang Ramai Sungai Kantan", disaster_type: "Banjir", distance_km: 2.1, district: "Hulu Langat", state: "Selangor", victims: 56, capacity_pct: 28, lat: 2.9994, lon: 101.7845 },
+            { id: "pps-3", name: "SMK Tinggi Kajang", disaster_type: "Banjir", distance_km: 3.4, district: "Hulu Langat", state: "Selangor", victims: 112, capacity_pct: 64, lat: 2.9912, lon: 101.7918 },
+          ],
+        },
+        klang: {
+          ready: true,
+          lat: 3.0449,
+          lon: 101.4456,
+          basin_id: "sungai-klang",
+          risk_level: "high",
+          local_depth_m: 0.62,
+          basin_peak_m: 2.15,
+          antecedent_rain_mm: 118,
+          active_flood_pps_count: 14,
+          total_flood_victims: 482,
+          cycle_iso: new Date().toISOString(),
+          warnings: [
+            {
+              title_en: "Continuous Heavy Rain Alert — Klang & Shah Alam",
+              title_bm: "Amaran Hujan Berterusan — Klang & Shah Alam",
+            },
+          ],
+          grid: makeGrid(3.0449, 101.4456, 215),
+          shelters: [
+            { id: "pps-4", name: "SK Taman Sri Muda", disaster_type: "Banjir", distance_km: 1.8, district: "Klang", state: "Selangor", victims: 148, capacity_pct: 74, lat: 3.0285, lon: 101.5312 },
+            { id: "pps-5", name: "Dewan Serbaguna Kampung Jawa", disaster_type: "Banjir", distance_km: 2.5, district: "Klang", state: "Selangor", victims: 92, capacity_pct: 51, lat: 3.0352, lon: 101.4648 },
+            { id: "pps-6", name: "SJKC Chung Hua Klang", disaster_type: "Banjir", distance_km: 3.1, district: "Klang", state: "Selangor", victims: 63, capacity_pct: 35, lat: 3.0512, lon: 101.4521 },
+          ],
+        },
+      };
+
+      await customElements.whenDefined("ha-embed-provider");
+      const provider = document.getElementById("arus-provider");
+      await provider.updateComplete;
+
+      const origCallWS = provider.hass.callWS?.bind(provider.hass);
+      provider.hass.callWS = async (msg) => {
+        if (msg?.type === "arus/get_card_data") {
+          const isKlang = msg.lon != null && Number(msg.lon) < 101.6;
+          return isKlang ? SCENARIOS.klang : SCENARIOS.home;
+        }
+        return origCallWS ? origCallWS(msg) : {};
+      };
+
+      await customElements.whenDefined("arus-card");
+      const embedCard = document.querySelector("ha-embed-card");
+      await embedCard?.updateComplete;
+      const arusCard = embedCard?.shadowRoot?.querySelector("arus-card");
+      if (arusCard) arusCard._fetchData(true);
+    </script>
+  </body>
+</html>
