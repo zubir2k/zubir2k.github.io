@@ -536,7 +536,7 @@
           <div class="stat-label">GitHub Contributions</div>
         </div>
         <div class="stat-item reveal-up">
-          <div class="stat-num"><span class="count-up" id="project-count-num" data-target="7">0</span></div>
+          <div class="stat-num"><span class="count-up" id="project-count-num" data-target="38">0</span></div>
           <div class="stat-label">Open Source Projects</div>
         </div>
       </div>
@@ -863,12 +863,20 @@
 
   // ── Count-up animation for stats ──
   gsap.utils.toArray('.count-up').forEach((el) => {
-    const target = parseInt(el.dataset.target);
-    const obj    = { val: 0 };
-    gsap.to(obj, {
-      val: target, duration: 2, ease: 'power1.out',
-      onUpdate: () => { el.textContent = Math.round(obj.val); },
-      scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' }
+    const obj = { val: 0 };
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 90%',
+      once: true,
+      onEnter: () => {
+        el.dataset.animated = '1';
+        gsap.to(obj, {
+          val: parseInt(el.dataset.target, 10) || 0,
+          duration: 2,
+          ease: 'power1.out',
+          onUpdate: () => { el.textContent = Math.round(obj.val); }
+        });
+      }
     });
   });
 
@@ -950,17 +958,17 @@
     });
 
     // 7b. Dynamic project count (non-forked public repos, includes archived)
-    fetch(`https://api.github.com/users/${OWNER}/repos?type=sources&per_page=100`)
+    fetch(`https://api.github.com/users/${OWNER}/repos?type=owner&per_page=100`)
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(repos => {
-        const count = repos.length;
+        const count = repos.filter(r => !r.fork).length;
         const el = document.getElementById('project-count-num');
         if (el && count > 0) {
           el.dataset.target = count;
-          el.textContent = count;
+          if (el.dataset.animated) el.textContent = count;
         }
       })
-      .catch(() => {}); // keep fallback of 7
+      .catch(() => {}); // keep fallback of 38
   })();
   </script>
 
