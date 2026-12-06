@@ -11,7 +11,7 @@
     <script type="module" src="https://demo.home-assistant.io/embed.js"></script>
     <script
       type="module"
-      src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-sedekahje@v0.1.4/custom_components/sedekahje/frontend/sedekahje-card.js"
+      src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-sedekahje@v0.1.15/custom_components/sedekahje/frontend/sedekahje-card.js"
     ></script>
     <style>
       :root { color-scheme: light dark; }
@@ -50,7 +50,7 @@
         <a href="https://github.com/zubir2k/homeassistant-sedekahje" target="_blank" rel="noopener">
           zubir2k/homeassistant-sedekahje
         </a>
-        (<code>v0.1.4</code>) running with mocked Home Assistant entities. Try clicking
+        (<code>v0.1.15</code>) running with mocked Home Assistant entities. Try clicking
         <strong>QR</strong> or <strong>🔀 Rawak</strong>!
       </p>
       <p style="margin-top: 0.85rem; margin-bottom: 0.35rem; font-size: 0.85rem;">Add to your Home Assistant via Marketplace/HACS:</p>
@@ -163,25 +163,31 @@
     </ha-embed-provider>
 
     <script type="module">
-      const DEMO_QR_SVG = encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-          <rect width="120" height="120" fill="#fff"/>
-          <rect x="10" y="10" width="32" height="32" fill="none" stroke="#111" stroke-width="6"/>
-          <rect x="20" y="20" width="12" height="12" fill="#ed2c67"/>
-          <rect x="78" y="10" width="32" height="32" fill="none" stroke="#111" stroke-width="6"/>
-          <rect x="88" y="20" width="12" height="12" fill="#ed2c67"/>
-          <rect x="10" y="78" width="32" height="32" fill="none" stroke="#111" stroke-width="6"/>
-          <rect x="20" y="88" width="12" height="12" fill="#ed2c67"/>
-          <rect x="52" y="14" width="8" height="8" fill="#111"/>
-          <rect x="52" y="30" width="8" height="18" fill="#111"/>
-          <rect x="14" y="52" width="18" height="8" fill="#111"/>
-          <rect x="44" y="52" width="24" height="16" fill="#007d70"/>
-          <rect x="78" y="52" width="28" height="8" fill="#111"/>
-          <rect x="52" y="78" width="16" height="16" fill="#111"/>
-          <rect x="78" y="78" width="12" height="12" fill="#ed2c67"/>
-          <rect x="96" y="96" width="14" height="14" fill="#111"/>
-        </svg>`
-      );
+      function makeFramedQrSvg(name) {
+        const safeName = String(name || "Sedekah Je").replace(/[<>&"']/g, "").slice(0, 28);
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280">
+          <rect width="240" height="280" rx="18" fill="#ed2c67"/>
+          <text x="120" y="28" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="1">DUITNOW QR</text>
+          <rect x="20" y="40" width="200" height="200" rx="12" fill="#fff"/>
+          <g transform="translate(36,56) scale(1.4)">
+            <rect x="0" y="0" width="32" height="32" fill="none" stroke="#111" stroke-width="6"/>
+            <rect x="10" y="10" width="12" height="12" fill="#ed2c67"/>
+            <rect x="88" y="0" width="32" height="32" fill="none" stroke="#111" stroke-width="6"/>
+            <rect x="98" y="10" width="12" height="12" fill="#ed2c67"/>
+            <rect x="0" y="88" width="32" height="32" fill="none" stroke="#111" stroke-width="6"/>
+            <rect x="10" y="98" width="12" height="12" fill="#ed2c67"/>
+            <rect x="46" y="4" width="8" height="8" fill="#111"/>
+            <rect x="46" y="20" width="8" height="18" fill="#111"/>
+            <rect x="4" y="46" width="18" height="8" fill="#111"/>
+            <rect x="44" y="46" width="30" height="24" rx="4" fill="#007d70"/>
+            <rect x="86" y="46" width="28" height="8" fill="#111"/>
+            <rect x="46" y="86" width="16" height="16" fill="#111"/>
+            <rect x="76" y="86" width="12" height="12" fill="#ed2c67"/>
+            <rect x="96" y="102" width="16" height="16" fill="#111"/>
+          </g>
+          <text x="120" y="264" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="11" font-weight="700">${safeName}</text>
+        </svg>`;
+      }
       await customElements.whenDefined("ha-embed-provider");
       const provider = document.getElementById("sj-provider");
       await provider.updateComplete;
@@ -202,7 +208,8 @@
           });
         }
         if (String(path).startsWith("/api/sedekahje/qr")) {
-          const svg = decodeURIComponent(DEMO_QR_SVG);
+          const url = new URL(path, window.location.origin);
+          const svg = makeFramedQrSvg(url.searchParams.get("name"));
           return new Response(new Blob([svg], { type: "image/svg+xml" }), { status: 200 });
         }
         return origFetch ? origFetch(path, opts) : new Response("{}", { status: 404 });
