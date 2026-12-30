@@ -11,7 +11,11 @@
     <script type="module" src="https://demo.home-assistant.io/embed.js"></script>
     <script
       type="module"
-      src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-esolatgps@v0.4.15/custom_components/esolatgps/frontend/esolatgps-card.js"
+      src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-esolatgps@v0.5.0/custom_components/esolatgps/frontend/esolatgps-card.js"
+    ></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/gh/zubir2k/homeassistant-esolatgps@v0.5.0/custom_components/esolatgps/frontend/esolatgps-qibla-card.js"
     ></script>
     <style>
       :root { color-scheme: light dark; }
@@ -45,7 +49,7 @@
         <a href="https://github.com/zubir2k/homeassistant-esolatgps" target="_blank" rel="noopener">
           zubir2k/homeassistant-esolatgps
         </a>
-        (<code>v0.4.15</code>) running with mocked Home Assistant entities.
+        (<code>v0.5.0</code>) running with mocked Home Assistant entities.
       </p>
       <p style="margin-top: 0.85rem; margin-bottom: 0.35rem; font-size: 0.85rem;">Add to your Home Assistant via Marketplace/HACS:</p>
       <p style="margin-top: 0;">
@@ -66,14 +70,28 @@
       <script id="entities-json" type="application/json">
         [
           {
+            "entity_id": "zone.home",
+            "state": "0",
+            "attributes": {
+              "friendly_name": "Home",
+              "latitude": 2.9935,
+              "longitude": 101.7874
+            }
+          },
+          {
             "entity_id": "sensor.esolat_home",
             "state": "SGR01 · Kajang, Selangor",
             "attributes": {
               "friendly_name": "eSolat Home",
+              "source": "zone.home",
+              "region": "Selangor",
+              "country": "Malaysia",
               "timezone": "Asia/Kuala_Lumpur",
               "imsak": "__TODAY__T05:38:00+08:00",
               "subuh": "__TODAY__T05:48:00+08:00",
               "syuruk": "__TODAY__T06:58:00+08:00",
+              "isyraq": "__TODAY__T07:10:00+08:00",
+              "dhuha": "__TODAY__T07:23:00+08:00",
               "zohor": "__TODAY__T13:06:00+08:00",
               "asar": "__TODAY__T16:28:00+08:00",
               "maghrib": "__TODAY__T19:03:00+08:00",
@@ -114,6 +132,7 @@
           show_moon: true
           show_location: true
           show_slides: true
+          show_qibla: true
         </script>
       </ha-embed-card>
 
@@ -130,6 +149,16 @@
           show_moon: true
           show_location: true
           show_slides: true
+          show_qibla: true
+        </script>
+      </ha-embed-card>
+
+      <ha-embed-card>
+        <script type="text/yaml">
+          type: custom:esolatgps-qibla-card
+          entity: sensor.esolat_home
+          theme: sky
+          language: ms
         </script>
       </ha-embed-card>
     </ha-embed-provider>
